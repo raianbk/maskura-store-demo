@@ -1,76 +1,85 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import { 
-  ShoppingBag, 
-  Trash2, 
-  Plus, 
-  Minus, 
-  Lock, 
-  ArrowLeft, 
-  CheckCircle2, 
-  ShieldCheck, 
+import React, { useState } from "react";
+import Link from "next/link";
+import {
+  ShoppingBag,
+  Trash2,
+  Plus,
+  Minus,
+  Lock,
+  ArrowLeft,
+  CheckCircle2,
+  ShieldCheck,
   HelpCircle,
   Truck,
-  TrendingDown
-} from 'lucide-react';
-import { useCart, getMultiBuyDiscountedPrice, getMultiBuyDiscountPercentage } from '@/context/CartContext';
+  TrendingDown,
+} from "lucide-react";
+import { useCart, getMultiBuyDiscountPercentage } from "@/context/CartContext";
 
 export default function CartPage() {
-  const { 
-    cart, 
-    cartCount, 
-    cartTotal, 
-    cartSavings, 
-    updateQuantity, 
-    removeFromCart, 
-    clearCart 
+  const {
+    cart,
+    cartCount,
+    cartTotal,
+    cartSavings,
+    updateQuantity,
+    removeFromCart,
+    clearCart,
   } = useCart();
 
-  const [checkoutStep, setCheckoutStep] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [checkoutStep, setCheckoutStep] = useState<
+    "idle" | "loading" | "success"
+  >("idle");
 
   const handleCheckout = () => {
-    setCheckoutStep('loading');
+    setCheckoutStep("loading");
     setTimeout(() => {
-      setCheckoutStep('success');
+      setCheckoutStep("success");
     }, 2000);
   };
 
   const handleCloseSuccess = () => {
     clearCart();
-    setCheckoutStep('idle');
+    setCheckoutStep("idle");
   };
 
   // CHECKOUT STATE: LOADING
-  if (checkoutStep === 'loading') {
+  if (checkoutStep === "loading") {
     return (
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 flex-1 flex flex-col items-center justify-center text-center">
         <div className="relative mb-6">
           <div className="w-16 h-16 rounded-full border-4 border-slate-200 border-t-red-600 animate-spin" />
           <Lock className="w-6 h-6 text-red-600 absolute inset-0 m-auto animate-pulse" />
         </div>
-        <h1 className="text-2xl font-black text-slate-900 mb-2">CONNECTING SECURE GATEWAY</h1>
+        <h1 className="text-2xl font-black text-slate-900 mb-2">
+          CONNECTING SECURE GATEWAY
+        </h1>
         <p className="text-sm text-slate-500 max-w-md leading-relaxed">
-          Routing to our secure checkout terminal. Please do not close this browser or reload the page...
+          Routing to our secure checkout terminal. Please do not close this
+          browser or reload the page...
         </p>
       </div>
     );
   }
 
   // CHECKOUT STATE: SUCCESS
-  if (checkoutStep === 'success') {
+  if (checkoutStep === "success") {
     return (
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 flex-1 flex flex-col items-center justify-center text-center bg-emerald-50/20 border border-emerald-100 rounded-3xl my-10 shadow-sm">
         <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 mb-6 animate-pulse">
           <CheckCircle2 className="w-10 h-10" />
         </div>
-        <h1 className="text-3xl font-extrabold text-slate-900 mb-2">Order Confirmed!</h1>
+        <h1 className="text-3xl font-extrabold text-slate-900 mb-2">
+          Order Confirmed!
+        </h1>
         <p className="text-sm font-bold text-red-650 uppercase tracking-widest mb-4">
           Mock Invoice ID #MSK-{Math.floor(100000 + Math.random() * 900000)}
         </p>
         <p className="text-base text-slate-650 max-w-md leading-relaxed mb-8">
-          Thank you for exploring the **Maskura** headless prototype. We have successfully logged your mock order! A delivery confirmation estimate will follow.
+          Thank you for exploring the **Maskura** headless prototype. We have
+          successfully logged your mock order! A delivery confirmation estimate
+          will follow.
         </p>
         <button
           onClick={handleCloseSuccess}
@@ -84,7 +93,6 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 flex-1 flex flex-col">
-      
       {/* HEADER ROW */}
       <div className="border-b border-slate-200 pb-6 mb-10">
         <span className="text-red-600 font-bold text-xs uppercase tracking-widest block mb-1">
@@ -104,9 +112,12 @@ export default function CartPage() {
           <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto mb-6">
             <ShoppingBag className="w-8 h-8" />
           </div>
-          <h2 className="text-base font-extrabold text-slate-900 mb-2">Your Shopping Cart is Empty</h2>
+          <h2 className="text-base font-extrabold text-slate-900 mb-2">
+            Your Shopping Cart is Empty
+          </h2>
           <p className="text-sm text-slate-500 leading-relaxed mb-8">
-            You haven't added any products to your catalog bucket yet. Browse our premium wellness and gym recoveries to get started!
+            You haven't added any products to your catalog bucket yet. Browse
+            our premium wellness and gym recoveries to get started!
           </p>
           <Link
             href="/products"
@@ -119,10 +130,8 @@ export default function CartPage() {
       ) : (
         // SPLIT DUAL COLUMN LAYOUT
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
           {/* LEFT COLUMN: ITEM LIST TABLE */}
           <div className="lg:col-span-8 space-y-4">
-            
             <div className="border border-slate-200 rounded-3xl overflow-hidden bg-white shadow-sm">
               <div className="hidden md:grid grid-cols-12 gap-4 bg-slate-50 p-4 px-6 text-xs font-bold text-slate-400 uppercase tracking-widest border-b border-slate-200">
                 <div className="col-span-6">Product Details</div>
@@ -133,17 +142,16 @@ export default function CartPage() {
 
               <div className="divide-y divide-slate-150">
                 {cart.map((item) => (
-                  <div 
-                    key={item.id} 
+                  <div
+                    key={item.id}
                     className="p-4 md:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
                   >
-                    
                     {/* MEDIA & INFO DESCRIPTION */}
                     <div className="col-span-12 md:col-span-6 flex gap-4 min-w-0">
                       <div className="w-20 h-20 bg-slate-50 border border-slate-150 rounded-xl overflow-hidden shrink-0">
-                        <img 
-                          src={item.image} 
-                          alt={item.productTitle} 
+                        <img
+                          src={item.image}
+                          alt={item.productTitle}
                           className="w-full h-full object-cover"
                         />
                       </div>
@@ -152,7 +160,7 @@ export default function CartPage() {
                           <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                             {item.vendor}
                           </span>
-                          <Link 
+                          <Link
                             href={`/products/${item.productHandle}`}
                             className="text-sm font-bold text-slate-900 hover:text-red-600 transition-colors line-clamp-2 mt-0.5"
                           >
@@ -174,32 +182,39 @@ export default function CartPage() {
                       </div>
                     </div>
 
-                      {/* UNIT PRICE */}
-                      <div className="col-span-4 md:col-span-2 text-left md:text-center flex md:block items-baseline justify-between">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">Unit Price:</span>
-                        <div className="flex flex-col md:items-center">
-                          <span className="text-sm font-extrabold text-slate-950">
-                            £{getMultiBuyDiscountedPrice(item.price, item.quantity).toFixed(2)}
+                    {/* UNIT PRICE */}
+                    <div className="col-span-4 md:col-span-2 text-left md:text-center flex md:block items-baseline justify-between">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">
+                        Unit Price:
+                      </span>
+                      <div className="flex flex-col md:items-center">
+                        <span className="text-sm font-extrabold text-slate-950">
+                          £{item.price.toFixed(2)}
+                        </span>
+                        {getMultiBuyDiscountPercentage(item.quantity) > 0 && (
+                          <span className="ml-2 text-xs font-medium text-red-600">
+                            -{getMultiBuyDiscountPercentage(item.quantity)}% OFF
                           </span>
-                          {getMultiBuyDiscountPercentage(item.quantity) > 0 && (
-                            <span className="ml-2 text-xs font-medium text-red-600">
-                              -{getMultiBuyDiscountPercentage(item.quantity)}% OFF
-                            </span>
-                          )}
-                          {item.compareAtPrice && item.compareAtPrice > item.price && (
+                        )}
+                        {item.compareAtPrice &&
+                          item.compareAtPrice > item.price && (
                             <span className="text-[10px] text-red-500 font-bold line-through">
                               £{item.compareAtPrice.toFixed(2)}
                             </span>
                           )}
-                        </div>
                       </div>
+                    </div>
 
                     {/* QUANTITY MODIFIER */}
                     <div className="col-span-4 md:col-span-2 flex justify-between md:justify-center items-center">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">Qty:</span>
+                      <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">
+                        Qty:
+                      </span>
                       <div className="flex items-center border border-slate-200 rounded-xl bg-slate-50 shadow-sm">
                         <button
-                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity - 1)
+                          }
                           className="p-1.5 px-3 text-slate-500 hover:text-slate-900 hover:bg-slate-150 rounded-l-xl transition-colors"
                           aria-label="Decrease quantity"
                         >
@@ -209,7 +224,9 @@ export default function CartPage() {
                           {item.quantity}
                         </span>
                         <button
-                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                          onClick={() =>
+                            updateQuantity(item.id, item.quantity + 1)
+                          }
                           className="p-1.5 px-3 text-slate-500 hover:text-slate-900 hover:bg-slate-150 rounded-r-xl transition-colors"
                           aria-label="Increase quantity"
                         >
@@ -218,19 +235,20 @@ export default function CartPage() {
                       </div>
                     </div>
 
-                      {/* TOTAL PRICE */}
-                      <div className="col-span-4 md:col-span-2 text-right flex md:block items-baseline justify-between">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">Total:</span>
-                        <span className="text-sm font-black text-slate-900">
-                          £{(getMultiBuyDiscountedPrice(item.price, item.quantity) * item.quantity).toFixed(2)}
+                    {/* TOTAL PRICE */}
+                    <div className="col-span-4 md:col-span-2 text-right flex md:block items-baseline justify-between">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase md:hidden">
+                        Total:
+                      </span>
+                      <span className="text-sm font-black text-slate-900">
+                        £{(item.price * item.quantity).toFixed(2)}
+                      </span>
+                      {getMultiBuyDiscountPercentage(item.quantity) > 0 && (
+                        <span className="ml-2 text-xs font-medium text-red-600">
+                          -{getMultiBuyDiscountPercentage(item.quantity)}% OFF
                         </span>
-                        {getMultiBuyDiscountPercentage(item.quantity) > 0 && (
-                          <span className="ml-2 text-xs font-medium text-red-600">
-                            -{getMultiBuyDiscountPercentage(item.quantity)}% OFF
-                          </span>
-                        )}
-                      </div>
-
+                      )}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -244,12 +262,10 @@ export default function CartPage() {
               <ArrowLeft className="w-4 h-4" />
               Continue Shopping Catalog
             </Link>
-
           </div>
 
           {/* RIGHT COLUMN: STICKY CHECKOUT CARD */}
           <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-            
             <div className="bg-slate-50 border border-slate-200 rounded-3xl p-6 shadow-sm space-y-6">
               <h3 className="text-sm font-black text-slate-900 uppercase tracking-wider border-b border-slate-200 pb-3">
                 Order Summary
@@ -258,7 +274,10 @@ export default function CartPage() {
               {cartSavings > 0 && (
                 <div className="bg-emerald-50 border border-emerald-150 p-3.5 rounded-2xl text-emerald-800 text-xs font-bold flex items-center gap-2.5 animate-pulse">
                   <TrendingDown className="w-4.5 h-4.5 text-emerald-600 shrink-0" />
-                  <span>Brilliant recovery pricing! You save £{cartSavings.toFixed(2)} today.</span>
+                  <span>
+                    Brilliant recovery pricing! You save £
+                    {cartSavings.toFixed(2)} today.
+                  </span>
                 </div>
               )}
 
@@ -266,19 +285,27 @@ export default function CartPage() {
               <div className="space-y-3.5 text-xs font-bold text-slate-500">
                 <div className="flex justify-between">
                   <span>Bag Subtotal</span>
-                  <span className="text-slate-900 font-extrabold">£{cartTotal.toFixed(2)}</span>
+                  <span className="text-slate-900 font-extrabold">
+                    £{cartTotal.toFixed(2)}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>UK Mainland Shipping</span>
-                  <span className="text-emerald-600 font-black uppercase">FREE DELIVERY</span>
+                  <span className="text-emerald-600 font-black uppercase">
+                    FREE DELIVERY
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span>Estimated VAT</span>
                   <span className="text-slate-900 font-semibold">Included</span>
                 </div>
                 <div className="border-t border-slate-200 pt-4 flex justify-between items-baseline">
-                  <span className="text-sm font-black text-slate-900">Total Price</span>
-                  <span className="text-xl font-black text-slate-900">£{cartTotal.toFixed(2)}</span>
+                  <span className="text-sm font-black text-slate-900">
+                    Total Price
+                  </span>
+                  <span className="text-xl font-black text-slate-900">
+                    £{cartTotal.toFixed(2)}
+                  </span>
                 </div>
               </div>
 
@@ -303,24 +330,29 @@ export default function CartPage() {
               <div className="flex items-start gap-3">
                 <Truck className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 uppercase">Fast Delivery Service</h4>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">DPD, DHL, Royal Mail next-day premium tracked packages.</p>
+                  <h4 className="text-xs font-extrabold text-slate-900 uppercase">
+                    Fast Delivery Service
+                  </h4>
+                  <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">
+                    DPD, DHL, Royal Mail next-day premium tracked packages.
+                  </p>
                 </div>
               </div>
               <div className="flex items-start gap-3 border-t border-slate-100 pt-3">
                 <HelpCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-xs font-extrabold text-slate-900 uppercase">Need assistance?</h4>
-                  <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">Get in touch with support at support@maskura.co.uk.</p>
+                  <h4 className="text-xs font-extrabold text-slate-900 uppercase">
+                    Need assistance?
+                  </h4>
+                  <p className="text-[10px] text-slate-500 mt-0.5 leading-relaxed">
+                    Get in touch with support at support@maskura.co.uk.
+                  </p>
                 </div>
               </div>
             </div>
-
           </div>
-
         </div>
       )}
-
     </div>
   );
 }
